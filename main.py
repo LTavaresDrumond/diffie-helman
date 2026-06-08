@@ -231,22 +231,22 @@ def menu_gerar_parametros_publicos():
 
 def menu_gerar_chaves_a_b():
     global _xA, _yA, _xB, _yB
-    print("\n--- Gerar Chaves de A e B ---")
+    print("\n--- Gerar Chaves de GARRINCHA e ROBERTO VITO ---")
     if _p is None or _g is None:
         print("Por favor, gere os parâmetros públicos (p, g) primeiro (Opção 1).")
         return
 
     print("Gerando chaves para o Participante A...")
     _yA, _xA = gerar_chaves_elgamal(_p, _g)
-    print(f"  Chave Pública de A (yA) = {_yA}\n  Chave Privada de A (xA) = {_xA}")
+    print(f"  Chave Pública de GARRINCHA (yA) = {_yA}\n  Chave Privada de GARRINCHA (xA) = {_xA}")
 
     input("Pressione Enter para gerar as chaves do participante B:")
 
     print("Gerando chaves para o Participante B...")
     _yB, _xB = gerar_chaves_elgamal(_p, _g)
-    print(f"  Chave Pública de B (yB) = {_yB}\n  Chave Privada de B (xB) = {_xB}")
+    print(f"  Chave Pública de ROBERTO VITO (yB) = {_yB}\n  Chave Privada de ROBERTO VITO (xB) = {_xB}")
 
-    print("Chaves de A e B geradas com sucesso.")
+    print("Chaves de GARRINCHA e ROBERTO VITO geradas com sucesso.")
 
 def menu_criptografar_e_descriptografar():
     print("\n--- Criptografar e Descriptografar ---")
@@ -254,7 +254,7 @@ def menu_criptografar_e_descriptografar():
         print("Por favor, gere os parâmetros públicos (p, g) e as chaves de B primeiro (Opções 1 e 2).")
         return
 
-    print("Participante A irá criptografar uma mensagem para B.")
+    print("Participante GARRINCHA irá criptografar uma mensagem para ROBERTO VITO.")
 
     if _p is None:
         print("Erro: p não está definido.")
@@ -277,21 +277,21 @@ def menu_criptografar_e_descriptografar():
             continue
         break
 
-    print(f"Mensagem original de A (string): '{mensagem_original_str}'")
-    print(f"Mensagem original de A (inteiro para criptografia): {mensagem_original_int}")
+    print(f"Mensagem original de GARRINCHA (string): '{mensagem_original_str}'")
+    print(f"Mensagem original de GARRINCHA (inteiro para criptografia): {mensagem_original_int}")
 
     c1, c2 = criptografar_elgamal(_p, _g, _yB, mensagem_original_int)
-    print(f"Mensagem criptografada por A (texto cifrado):\n  c1 = {c1}\n  c2 = {c2}")
+    print(f"Mensagem criptografada por GARRINCHA (texto cifrado):\n  c1 = {c1}\n  c2 = {c2}")
 
     input("Pressione Enter para continuar com a descriptografia...")
 
-    print("\nParticipante B irá descriptografar a mensagem.")
+    print("\nParticipante ROBERTO VITO irá descriptografar a mensagem.")
     try:
         mensagem_descriptografada_int = descriptografar_elgamal(_p, _xB, c1, c2)
         mensagem_descriptografada_str = int_to_string(mensagem_descriptografada_int)
 
-        print(f"Mensagem descriptografada por B (inteiro): {mensagem_descriptografada_int}")
-        print(f"Mensagem descriptografada por B (string): '{mensagem_descriptografada_str}'")
+        print(f"Mensagem descriptografada por ROBERTO VITO (inteiro): {mensagem_descriptografada_int}")
+        print(f"Mensagem descriptografada por ROBERTO VITO (string): '{mensagem_descriptografada_str}'")
 
         if mensagem_descriptografada_str == mensagem_original_str:
             print("Status: Descriptografia bem-sucedida! A mensagem foi recuperada corretamente.")
@@ -306,7 +306,7 @@ def main_menu():
     while True:
         print("\n--- Menu Principal ElGamal ---")
         print("1. Gerar Parâmetros Públicos (p, g)")
-        print("2. Gerar Chaves de A e B")
+        print("2. Gerar Chaves de GARRINCHA e ROBERTO VITO")
         print("3. Criptografar e Descriptografar Mensagem")
         print("4. Sair")
 
