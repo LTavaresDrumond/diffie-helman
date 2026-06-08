@@ -236,13 +236,13 @@ def menu_gerar_chaves_a_b():
         print("Por favor, gere os parâmetros públicos (p, g) primeiro (Opção 1).")
         return
 
-    print("Gerando chaves para o Participante A...")
+    print("Gerando chaves para o Participante GARRINCHA...")
     _yA, _xA = gerar_chaves_elgamal(_p, _g)
     print(f"  Chave Pública de GARRINCHA (yA) = {_yA}\n  Chave Privada de GARRINCHA (xA) = {_xA}")
 
-    input("Pressione Enter para gerar as chaves do participante B:")
+    input("Pressione Enter para gerar as chaves do participante ROBERTO VITO:")
 
-    print("Gerando chaves para o Participante B...")
+    print("Gerando chaves para o Participante ROBERTO VITO...")
     _yB, _xB = gerar_chaves_elgamal(_p, _g)
     print(f"  Chave Pública de ROBERTO VITO (yB) = {_yB}\n  Chave Privada de ROBERTO VITO (xB) = {_xB}")
 
